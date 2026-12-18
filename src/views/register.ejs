@@ -1,0 +1,123 @@
+<%- include('partials/head') %>
+<body class="auth">
+  <%- include('partials/auth-aside', { heading: 'Get your own buzzer', text: "Sign up to post. You'll need the passcode to become a member." }) %>
+
+  <main class="auth-main">
+    <div class="auth-panel">
+      <h1>Sign up</h1>
+      <p class="lede">Your name stays hidden from everyone except members.</p>
+
+      <% if (locals.errors && errors.length) { %>
+      <ul class="form-errors" role="alert">
+        <% errors.forEach((error) => { %>
+        <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+      <% } %>
+
+      <form id="register-form" action="/register" method="post">
+        <div class="field-row">
+          <div class="field">
+            <label for="first_name">First name</label>
+            <input
+              type="text"
+              id="first_name"
+              name="first_name"
+              autocomplete="given-name"
+              value="<%= locals.user?.first_name ?? '' %>"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="last_name">Last name</label>
+            <input
+              type="text"
+              id="last_name"
+              name="last_name"
+              autocomplete="family-name"
+              value="<%= locals.user?.last_name ?? '' %>"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            value="<%= locals.user?.username ?? '' %>"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="confirm_password">Confirm password</label>
+          <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            autocomplete="new-password"
+            aria-describedby="confirm-password-error"
+            required
+          />
+          <p id="confirm-password-error" class="field-error" hidden>
+            Passwords don't match. Type the same one in both boxes.
+          </p>
+        </div>
+
+        <button class="button" type="submit">Sign up</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="/login">Log in</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const form = document.getElementById("register-form");
+      const password = form.elements.password;
+      const confirm = form.elements.confirm_password;
+      const error = document.getElementById("confirm-password-error");
+      let touched = false;
+
+      function validate() {
+        const mismatch = confirm.value !== password.value;
+        confirm.setCustomValidity(mismatch ? "Passwords don't match." : "");
+        const show = touched && mismatch && confirm.value !== "";
+        error.hidden = !show;
+        if (show) confirm.setAttribute("aria-invalid", "true");
+        else confirm.removeAttribute("aria-invalid");
+      }
+
+      confirm.addEventListener("input", validate);
+      password.addEventListener("input", validate);
+      confirm.addEventListener("blur", () => {
+        touched = true;
+        validate();
+      });
+      confirm.addEventListener("invalid", () => {
+        touched = true;
+        validate();
+      });
+    })();
+  </script>
+</body>
+</html>

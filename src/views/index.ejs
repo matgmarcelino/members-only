@@ -1,0 +1,113 @@
+<%- include('partials/head') %>
+<%
+  const user = locals.user;
+  const isAdmin = Boolean(user?.is_admin);
+  const isMember = isAdmin || Boolean(user?.is_member);
+
+  let heading = "Anyone can read the board";
+  let text = "Only members see who wrote each message, and when.";
+  if (isAdmin) {
+    heading = `Come on in, ${user.first_name}`;
+    text = "You're an admin. You can see every name and delete any message.";
+  } else if (isMember) {
+    heading = `Come on in, ${user.first_name}`;
+    text = "You're a member, so every nameplate is filled in.";
+  } else if (user) {
+    heading = `Almost in, ${user.first_name}`;
+    text = "You can post messages now. Enter the passcode to see who wrote them.";
+  }
+
+  const formatDate = (date) =>
+    new Date(date)
+      .toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      })
+      .replace("AM", "am")
+      .replace("PM", "pm");
+%>
+<body class="board">
+  <aside class="auth-aside board-aside">
+    <div class="board-aside-top">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Ring Twice</a>
+      <% if (user) { %>
+      <form class="logout-top" action="/logout" method="post">
+        <button class="link-button" type="submit">Log out</button>
+      </form>
+      <% } %>
+    </div>
+
+    <div class="board-aside-intro">
+      <%- include('partials/door', { open: isMember }) %>
+      <h2 class="auth-aside-title"><%= heading %></h2>
+    </div>
+    <p class="auth-aside-text<%= isMember ? ' auth-aside-text--member' : '' %>"><%= text %></p>
+
+    <% if (!user) { %>
+    <div class="aside-actions aside-actions--inline">
+      <a class="button button--accent button--small" href="/register">Sign up</a>
+      <a class="button button--ghost button--small" href="/login">Log in</a>
+    </div>
+    <% } else { %>
+    <div class="aside-actions">
+      <% if (!isMember) { %>
+      <a class="button button--accent button--small" href="/join">Join the club</a>
+      <a class="button button--ghost button--small" href="/messages/new">Create a new message</a>
+      <% } else { %>
+      <a class="button button--accent button--small" href="/messages/new">Create a new message</a>
+      <% } %>
+      <form class="logout-aside" action="/logout" method="post">
+        <button class="button button--ghost button--small" type="submit">Log out</button>
+      </form>
+    </div>
+    <% } %>
+  </aside>
+
+  <main class="board-main">
+    <h1>Messages</h1>
+
+    <% if (!messages.length) { %>
+    <p class="empty-state">No messages yet. Be the first to post one.</p>
+    <% } else { %>
+    <ul class="message-list">
+      <% messages.forEach((message) => { %>
+      <li class="message<%= isAdmin ? ' message--admin' : '' %>">
+        <% if (isMember) { %>
+        <div class="nameplate">
+          <p class="nameplate-label">
+            <span class="nameplate-name"><%= message.first_name %> <%= message.last_name %></span>
+            <time class="nameplate-date" datetime="<%= new Date(message.created_at).toISOString() %>"><%= formatDate(message.created_at) %></time>
+          </p>
+          <span class="nameplate-buzzer" aria-hidden="true"></span>
+        </div>
+        <% } else { %>
+        <div class="nameplate nameplate--hidden">
+          <p class="nameplate-label">Name hidden</p>
+          <span class="nameplate-buzzer" aria-hidden="true"></span>
+        </div>
+        <% } %>
+
+        <div class="message-body">
+          <h2 class="message-title"><%= message.title %></h2>
+          <p class="message-text"><%= message.text %></p>
+        </div>
+
+        <% if (isAdmin) { %>
+        <form
+          class="message-delete"
+          action="/messages/<%= message.id %>/delete"
+          method="post"
+          onsubmit="return confirm('Delete this message? This can\'t be undone.')"
+        >
+          <button class="button-delete" type="submit">Delete</button>
+        </form>
+        <% } %>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+  </main>
+</body>
+</html>

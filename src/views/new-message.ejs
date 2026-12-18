@@ -1,0 +1,76 @@
+<%- include('partials/head') %>
+<%
+  const user = locals.user;
+  const now = new Date();
+  const previewDate = now
+    .toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    })
+    .replace("AM", "am")
+    .replace("PM", "pm");
+%>
+<body class="auth">
+  <aside class="auth-aside">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Ring Twice</a>
+
+    <%- include('partials/door', { open: true }) %>
+
+    <h2 class="auth-aside-title">What's the news?</h2>
+    <p class="auth-aside-text">
+      Everyone will be able to read it. Only members will see it's from you.
+    </p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-panel auth-panel--wide">
+      <h1>Create a new message</h1>
+
+      <% if (locals.errors && errors.length) { %>
+      <ul class="form-errors" role="alert">
+        <% errors.forEach((error) => { %>
+        <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+      <% } %>
+
+      <form class="message-form" action="/messages/new" method="post">
+        <div class="field">
+          <label for="title">Title</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value="<%= locals.message?.title ?? '' %>"
+            required
+            autofocus
+          />
+        </div>
+
+        <div class="field">
+          <label for="text">Message</label>
+          <textarea id="text" name="text" rows="6" required><%= locals.message?.text ?? '' %></textarea>
+        </div>
+
+        <div class="field">
+          <p class="field-label" id="preview-label">Members will see</p>
+          <div class="nameplate nameplate--preview" aria-labelledby="preview-label" role="group">
+            <p class="nameplate-label">
+              <span class="nameplate-name"><%= user?.first_name %> <%= user?.last_name %></span>
+              <time class="nameplate-date" datetime="<%= now.toISOString() %>"><%= previewDate %></time>
+            </p>
+            <span class="nameplate-buzzer" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="button" type="submit">Post message</button>
+          <a class="button button--outline" href="/">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

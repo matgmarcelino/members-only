@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+<body class="join">
+  <header class="join-header">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Ring Twice</a>
+    <a class="back-link" href="/">Back to messages</a>
+  </header>
+
+  <main class="join-main">
+    <div class="join-intro">
+      <h1>Know the passcode?</h1>
+      <p>
+        Enter it to join the club. You'll see who wrote every message, and
+        members will see you.
+      </p>
+    </div>
+
+    <form class="intercom" action="/join" method="post">
+      <div class="intercom-grille" aria-hidden="true"></div>
+
+      <% if (locals.errors && errors.length) { %>
+      <ul class="form-errors" role="alert">
+        <% errors.forEach((error) => { %>
+        <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+      <% } %>
+
+      <label for="passcode">Passcode</label>
+      <input
+        type="password"
+        id="passcode"
+        name="passcode"
+        autocomplete="off"
+        required
+        autofocus
+      />
+
+      <button class="buzz-button" type="submit">Buzz me in</button>
+    </form>
+  </main>
+</body>
+</html>

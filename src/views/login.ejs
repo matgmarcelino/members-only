@@ -1,0 +1,50 @@
+<%- include('partials/head') %>
+<body class="auth">
+  <%- include('partials/auth-aside', { heading: 'Back again?', text: 'The board is right where you left it.' }) %>
+
+  <main class="auth-main">
+    <div class="auth-panel">
+      <h1>Log in</h1>
+      <p class="lede">Use the username you signed up with.</p>
+
+      <% if (locals.errors && errors.length) { %>
+      <ul class="form-errors" role="alert">
+        <% errors.forEach((error) => { %>
+        <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+      <% } %>
+
+      <form action="/login" method="post">
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            value="<%= locals.user?.username ?? '' %>"
+            required
+            autofocus
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button class="button" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-footer">New here? <a href="/register">Sign up</a></p>
+    </div>
+  </main>
+</body>
+</html>

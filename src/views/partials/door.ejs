@@ -1,0 +1,53 @@
+<svg class="door" viewBox="0 0 166 196" aria-hidden="true" focusable="false">
+  <!-- step -->
+  <rect x="0" y="185" width="150" height="9" fill="#c5d9b1" />
+  <!-- frame -->
+  <path d="M6 185V70a69 69 0 0 1 138 0v115z" fill="#fbfaf0" />
+  <!-- fanlight -->
+  <path d="M14 68a61 61 0 0 1 122 0z" fill="#e8ad38" />
+  <g stroke="#fbfaf0" stroke-width="3" stroke-linecap="round">
+    <line x1="75" y1="68" x2="22" y2="38" />
+    <line x1="75" y1="68" x2="45" y2="15" />
+    <line x1="75" y1="68" x2="75" y2="8" />
+    <line x1="75" y1="68" x2="105" y2="15" />
+    <line x1="75" y1="68" x2="128" y2="38" />
+  </g>
+  <% if (locals.open) { %>
+  <!-- hallway -->
+  <rect x="14" y="76" width="122" height="109" fill="#f6dc93" />
+  <rect x="14" y="163" width="122" height="22" fill="#e8ad38" />
+  <!-- lamp and its light -->
+  <path d="M80 110h16l12 53H68z" fill="#fbfaf0" opacity="0.5" />
+  <line x1="88" y1="76" x2="88" y2="99" stroke="#3b1a47" stroke-width="2" />
+  <path d="M77 110l5-12h12l5 12z" fill="#3b1a47" />
+  <circle cx="88" cy="111" r="2.5" fill="#fbfaf0" />
+  <!-- table -->
+  <rect x="68" y="146" width="40" height="5" fill="#3b1a47" />
+  <rect x="72" y="151" width="4" height="22" fill="#3b1a47" />
+  <rect x="100" y="151" width="4" height="22" fill="#3b1a47" />
+  <!-- door, swung open on its hinge -->
+  <path d="M14 76l26 8v93l-26 8z" fill="#6c2e80" />
+  <g fill="#57236a" stroke="#7d3c92" stroke-width="1.5">
+    <path d="M19 89l16 5v31l-16-3z" />
+    <path d="M19 134l16 2v32l-16 4z" />
+  </g>
+  <circle cx="35" cy="131" r="3.5" fill="#e8ad38" />
+  <% } else { %>
+  <!-- door -->
+  <rect x="14" y="76" width="122" height="109" fill="#6c2e80" />
+  <g fill="#57236a" stroke="#7d3c92" stroke-width="1.5">
+    <rect x="24" y="86" width="42" height="38" />
+    <rect x="84" y="86" width="42" height="38" />
+    <rect x="24" y="137" width="42" height="40" />
+    <rect x="84" y="137" width="42" height="40" />
+  </g>
+  <!-- peephole -->
+  <circle cx="75" cy="104" r="5" fill="#e8ad38" />
+  <circle cx="75" cy="104" r="2" fill="#3b1a47" />
+  <!-- knob -->
+  <circle cx="128" cy="133" r="5" fill="#e8ad38" />
+  <% } %>
+  <!-- buzzer -->
+  <rect x="151" y="121" width="11" height="22" rx="2" fill="#e8ad38" />
+  <circle cx="156.5" cy="132" r="2.5" fill="#3b1a47" />
+</svg>
