@@ -1,7 +1,7 @@
 {
-  "name": "node-template",
+  "name": "members-only",
   "version": "1.0.0",
-  "description": "A minimal Node.js starter",
+  "description": "Ring Twice: a members-only message board built with Express, EJS, Passport and PostgreSQL",
   "private": true,
   "type": "module",
   "engines": {

@@ -98,7 +98,7 @@ UPDATE users SET is_member = true, is_admin = true WHERE username = 'their-usern
 ```bash
 npm run db:populate -- --users 200 --messages 5000   # more data
 npm run db:populate -- --days 30                     # spread over the last 30 days
-npm run db:populate -- --reset                       # delete the fake users first
+npm run db:populate -- --reset                       # delete the fake users, then add them again
 ```
 
 The fake data is the same on every run, so running it twice adds nothing the
@@ -132,10 +132,35 @@ biome.json            lint + format settings (JS, JSON)
    without `-pooler`) and create the tables from your machine:
 
    ```bash
-   DATABASE_URL="<direct connection string>" npm run db:setup
+   DATABASE_URL='<direct connection string>' npm run db:setup
    ```
 
-   A variable set on the command line takes precedence over `.env`.
+   A variable set on the command line takes precedence over `.env`. **Keep the
+   quotes**: Neon's connection string contains `&`, and without quotes the shell
+   cuts the command there, so the script silently runs against the database in
+   `.env` instead. To check that it worked, run
+   `psql '<direct connection string>' -c '\dt'`: it should list `messages`,
+   `session` and `users`.
+
+   To add the fake data too, run `npm run db:populate` the same way. Every fake
+   user's password is `password123`, which anyone reading this repository knows,
+   so afterwards take admin rights away from the fake users in Neon's SQL Editor:
+
+   ```sql
+   UPDATE users SET is_admin = false WHERE username <> 'your-username';
+   ```
+
+   To remove the fake data later, run this in the SQL Editor. The fake users
+   all share one password hash, while every real user's hash is unique, so only
+   fake users (and their messages) are deleted:
+
+   ```sql
+   DELETE FROM users WHERE password_hash IN
+     (SELECT password_hash FROM users GROUP BY password_hash HAVING count(*) > 1);
+   ```
+
+   (`db:populate --reset` won't do this: it deletes the fake users and then
+   adds them again.)
 
 2. **App**: on [Render](https://render.com), create a **Web Service** from this
    repository:
